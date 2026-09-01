@@ -52,6 +52,8 @@ The core driver of Cobra_Tutor is **MGKT (Multi-signal Graph Knowledge Tracing)*
 +-----------------------+                       +-----------------------+
 
 
+
+
 ### 1. Bayesian Knowledge Tracing (BKT) — Node Mastery Engine
 BKT manages state estimation for individual nodes. Rather than taking a raw pass/fail score, BKT continuously updates the hidden state probability $P(L_t)$—the likelihood that the student understands the target concept at time step $t$.
 
@@ -78,23 +80,15 @@ Real-world behavioral datasets detailing precise multi-signal interactions acros
 
 Single-metric evaluations are flawed: a student might memorize quiz answers to max out comprehension scores without knowing how to write code, or guess their way through code execution without understanding why it works. Cobra_Tutor eliminates signal-biased evaluation by breaking every concept down into three distinct agentic modalities mapped to **Bloom's Taxonomy**.
 
-+-----------------------------------------------------------------------+
-|                       Agentic Evaluation Model                        |
-+-------------------+--------------------+------------------------------+
-|   Understand      |       Apply        |            Reason            |
-|   (Weight: 25%)   |    (Weight: 40%)   |         (Weight: 35%)        |
-+-------------------+--------------------+------------------------------+
-| * RAG-assisted    | * Interactive AI   | * Debugging bugged code      |
-|   curriculum      |   coding workspace | * Natural language reasoning |
-| * Context quizzes | * Trial count      |   evaluation                 |
-|   & comprehension | * Agent assistance | * Root-cause diagnosis       |
-|   checks          |   penalty metric   |                              |
-+-------------------+--------------------+------------------------------+
-
+| Understand (Weight: 25%) | Apply (Weight: 40%) | Reason (Weight: 35%) |
+| :--- | :--- | :--- |
+| • RAG-assisted curriculum<br>• Context quizzes & comprehension checks | • Interactive AI coding workspace<br>• Trial count<br>• Agent assistance penalty metric | • Debugging bugged code<br>• Natural language reasoning evaluation<br>• Root-cause diagnosis |
 
 To update BKT, emissions from these three components are combined into a weighted composite score:
 
-$$\text{Composite Score} = (0.25 \times \text{Understand}) + (0.40 \times \text{Apply}) + (0.35 \times \text{Reason})$$
+$$
+\text{Composite Score} = (0.25 \times \text{Understand}) + (0.40 \times \text{Apply}) + (0.35 \times \text{Reason})
+$$
 
 ### 1. Understand Component (Weight: 25%)
 * **Focus:** Ground-level comprehension, structural mental models, and terminology.
@@ -131,16 +125,9 @@ $$\text{Composite Score} = (0.25 \times \text{Understand}) + (0.40 \times \text{
 
 Cobra_Tutor leverages a polyglot persistence design where each database is chosen strictly for its architectural fit, avoiding bottlenecking a single engine with mixed operations.
 
-+---------------------------------------------------------------------+
-|                      Polyglot Storage Strategy                      |
-+--------------------+--------------------+---------------------------+
-|  Neo4j (Graph DB)  |  PostgreSQL (RDBMS)|    MongoDB (Document)     |
-+--------------------+--------------------+---------------------------+
-| * Prerequisite DAG | * User accounts    | * User context histories  |
-| * MGKT progress    | * Transactional    | * RAG cache & dynamic     |
-| * Adaptive paths   |   state logs       |   curriculum blobs        |
-+--------------------+--------------------+---------------------------+
-
+| Neo4j (Graph DB) | PostgreSQL (RDBMS) | MongoDB (Document) |
+| :--- | :--- | :--- |
+| • Prerequisite DAG<br>• MGKT progress<br>• Adaptive paths | • User accounts<br>• Transactional state logs | • User context histories<br>• RAG cache & dynamic curriculum blobs |
 
 * **Neo4j (Graph Database):** Stores the concept dependency topology, prerequisite relationships, and active student path progress. Handles fast graph traversals required by the GAT.
 * **PostgreSQL (Relational Database):** Handles ACID-compliant storage for core user identity, system authentication, structured state logs, and system metrics.
@@ -158,4 +145,5 @@ Cobra_Tutor leverages a polyglot persistence design where each database is chose
 * **AI Knowledge Tracing & ML:** PyTorch, PyKT (Knowledge Tracing library), Graph Attention Networks (GAT), Custom BKT Engine.
 * **LLM & Search Integration:** Groq API (High-speed inference), DuckDuckGo Search API (RAG retrieval).
 * **Databases:** Neo4j (Graph storage), PostgreSQL (Relational state), MongoDB (Document/context store).
+* **Containerization:** Docker, Docker Compose.nal state), MongoDB (Document/context store).
 * **Containerization:** Docker, Docker Compose.
