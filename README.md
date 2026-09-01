@@ -155,5 +155,9 @@ The entire stack is containerized.
 5. **Access the System**:
    *   **Application**: `http://localhost:5173`
    *   **Neo4j Graph Explorer**: `http://localhost:7474` (Default pass is usually `password` unless changed in `.env`).
+  
+6. ** IDEAS and ABOUT**:
+   * it is advice to read `IDEA.md` for the core idea of this project
+   * it is advice to read `ABOUT.md` for the component details
 
 
