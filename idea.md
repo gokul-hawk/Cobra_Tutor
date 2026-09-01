@@ -3,7 +3,6 @@
 Cobra_Tutor is an intelligent, end-to-end adaptive tutoring system designed to actively regulate and personalize a student's learning roadmap. Unlike standard passive conversational AI study bots or generic chatbot wrappers, Cobra_Tutor operates as a full pedagogical framework. It dynamically evaluates, navigates, and adapts the learning graph based on **Multi-signal Graph Knowledge Tracing (MGKT)**—a hybrid architecture combining Graph Attention Networks (GAT) and Bayesian Knowledge Tracing (BKT) driven by multi-signal cognitive evaluation derived from **Bloom’s Taxonomy**.
 
 ---
-<img width="749" height="760" alt="Screenshot 2026-01-28 191236" src="https://github.com/user-attachments/assets/f12762d4-7187-4156-a14e-aba9aa8e0466" />
 
 
 ## 🏗️ Core Engine & MGKT Architecture
@@ -70,6 +69,8 @@ While BKT operates strictly inside a single node, the GAT operates across the gl
   1. **Readiness Score $\ge 65\%$** (the student possesses sufficient prerequisite knowledge).
   2. **Low Current Mastery** (prioritizes unlearned or weak concepts over already familiar ones).
 * **Non-Linear Rerouting Loop:** If a student fails to hit 85% mastery on node $X$, the engine does not trap them in an infinite retry loop on the same material. GAT steps in, evaluates neighboring nodes with high readiness, and routes the student through parallel or prerequisite paths to build peripheral knowledge before returning to node $X$.
+* <img width="1320" height="641" alt="Screenshot 2026-04-16 105217" src="https://github.com/user-attachments/assets/ac821201-f15b-4f91-a315-0e155d7bbca0" />
+
 
 ### 3. Probability-Based Simulation Training
 Real-world behavioral datasets detailing precise multi-signal interactions across custom prerequisite Directed Acyclic Graphs (DAGs) are virtually non-existent. To solve this, MGKT was trained using **probability-based synthetic student simulations**:
@@ -96,6 +97,8 @@ $$
 * **Focus:** Ground-level comprehension, structural mental models, and terminology.
 * **Architecture:** Uses a **DuckDuckGo API-powered RAG pipeline** to dynamically pull live context and synthesize a tailored curriculum for the active topic.
 * **Evaluation:** Generates contextual comprehension checks and targeted quizzes to establish baseline recall. The 25% weight cap explicitly prevents students from "overdoing" reading/quizzes to master a node without practical output.
+* <img width="1919" height="907" alt="Screenshot 2026-01-27 232559" src="https://github.com/user-attachments/assets/ef1ef0ea-8e14-4207-9dba-e0fc03e531c6" />
+
 
 ### 2. Apply Component (Weight: 40%)
 * **Focus:** Practical implementation, synthesis, and cross-application coding.
@@ -103,11 +106,15 @@ $$
 * **Evaluation Metrics:** Evaluates operational fluency based on behavioral markers rather than binary execution success:
   * **Number of Trials:** How many execution/compilation attempts were needed to pass test cases.
   * **Assistance Penalty:** Tracks how frequently the student requested agent intervention or code hints, scaling the performance score down as hint reliance increases.
+  * <img width="1900" height="899" alt="Screenshot 2026-01-27 233839" src="https://github.com/user-attachments/assets/a2e9b41d-5393-4963-94bb-fb7ab175be5b" />
+
 
 ### 3. Reason Component (Weight: 35%)
 * **Focus:** Deep structural evaluation, analytical thinking, and root-cause diagnosis.
 * **Architecture:** Presents the student with deliberately bugged code, logical anti-patterns, or subtle race conditions related to the topic.
-* **Evaluation:** The student cannot simply edit the syntax; they must explain *why* the bug occurs and justify their fix in natural language. The agent evaluates the literal reasoning provided, verifying that the student understands the underlying mechanics rather than relying on trial-and-error fixing.
+* **Evaluation:** The student cannot simply edit the syntax; they must explain *why* the bug occurs and justify their fix in natural language. The agent evaluates the literal reasoning provided, verifying that the student understands the underlying mechanics rather than relying on trial-and-error fixing
+* <img width="1915" height="921" alt="Screenshot 2026-01-08 180840" src="https://github.com/user-attachments/assets/aa8226e3-e05b-4b6b-adb3-26c30837a784" />
+
 
 ---
 
@@ -116,10 +123,14 @@ $$
 ### Agentic Orchestrator (LangGraph)
 * Serves as the central state machine connecting all agents and databases.
 * It checks the active student state, triggers the GAT to select the optimal node, directs the student to the required agentic component (Understand $\rightarrow$ Apply $\rightarrow$ Reason), gathers performance analytics, passes weighted scores to BKT, and relies on a reasoning agent to evaluate the overall system state before initiating the next workflow transition.
+* <img width="749" height="760" alt="Screenshot 2026-01-28 191236" src="https://github.com/user-attachments/assets/f12762d4-7187-4156-a14e-aba9aa8e0466" />
+
 
 ### Interactive Visualization Engine
 * Abstract logic requires intuitive visual models. For complex algorithmic topics (such as Bubble Sort, Tree Traversals, or Pointer Shifts), Cobra_Tutor includes a standalone visualization component.
 * It generates dynamic HTML pages that interactively step through algorithmic problem-solving processes, allowing students to visualize logic step-by-step during the **Understand** phase before touching code.
+* <img width="1122" height="875" alt="Screenshot 2025-10-31 225805" src="https://github.com/user-attachments/assets/d9f6f925-c67b-4fd8-9795-9dfac2c4bae9" />
+
 
 ---
 
