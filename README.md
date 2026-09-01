@@ -154,14 +154,6 @@ The entire stack is containerized.
    ```
 5. **Access the System**:
    *   **Application**: `http://localhost:5173`
-   *   **Admin Panel**: `http://localhost:8000/admin`
    *   **Neo4j Graph Explorer**: `http://localhost:7474` (Default pass is usually `password` unless changed in `.env`).
 
----
 
-## 📈 7. Future Road Map
-*   **Expanded Modalities**: Incorporating audio-based Knowledge Tracing.
-*   **Production Deployment**: Kubernetes Helm charts for scalable deployment.
-*   **PyKT Integration**: Native export of student datasets directly to the PyKT standard format.
-
-*Built with ❤️ by the CobraTutor Team.*
