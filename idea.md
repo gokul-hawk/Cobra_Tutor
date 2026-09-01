@@ -3,6 +3,8 @@
 Cobra_Tutor is an intelligent, end-to-end adaptive tutoring system designed to actively regulate and personalize a student's learning roadmap. Unlike standard passive conversational AI study bots or generic chatbot wrappers, Cobra_Tutor operates as a full pedagogical framework. It dynamically evaluates, navigates, and adapts the learning graph based on **Multi-signal Graph Knowledge Tracing (MGKT)**—a hybrid architecture combining Graph Attention Networks (GAT) and Bayesian Knowledge Tracing (BKT) driven by multi-signal cognitive evaluation derived from **Bloom’s Taxonomy**.
 
 ---
+<img width="749" height="760" alt="Screenshot 2026-01-28 191236" src="https://github.com/user-attachments/assets/f12762d4-7187-4156-a14e-aba9aa8e0466" />
+
 
 ## 🏗️ Core Engine & MGKT Architecture
 
